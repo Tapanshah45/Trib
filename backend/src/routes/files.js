@@ -72,7 +72,7 @@ router.post('/upload', authenticateToken, requireRole('admin'), upload.single('f
             JSON.stringify({ filename: req.file.originalname, size: req.file.size }), req.ip);
 
         // Process file asynchronously
-        processFile(fileId, req.file.path, req.file.mimetype, sanitizationMethod, req.user)
+        await processFile(fileId, req.file.path, req.file.mimetype, sanitizationMethod, req.user)
             .catch(err => console.error('File processing error:', err));
 
         res.status(201).json({
